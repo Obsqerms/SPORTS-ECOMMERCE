@@ -1,0 +1,765 @@
+
+
+  .slot-parent {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;    /* Center vertically */
+    height: 100vh;          /* Full viewport height */
+  }
+
+  #slot-div {
+    font-family: Arial, sans-serif;
+    background-color: #dd9b9b;  /* Light blue background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 600px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+  }
+
+
+  h1 {
+      margin-bottom: 20px;
+      font-size: 3rem;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  .slot-machine {
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      background: linear-gradient(145deg, #93c5fd, #1e3a8a);
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      width: 400px;
+      margin-bottom: 20px;
+  }
+
+  .slot {
+      width: 100px;
+      height: 100px;
+      margin: 0 10px;
+      border: 3px solid #f9fafb;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #f9fafb;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease-in-out;
+  }
+
+  .slot:active {
+      transform: scale(0.95);
+  }
+
+  .controls {
+      margin-bottom: 20px;
+  }
+
+  button#spinButton {
+      background: linear-gradient(145deg, #06d6a0, #118ab2);
+      color: white;
+      font-size: 1.2rem;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  button#spinButton:hover {
+      background: linear-gradient(145deg, #118ab2, #06d6a0);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  button#spinButton:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .message {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #f9fafb;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+      margin-top: 20px;
+      animation: fadeIn 0.5s ease-in-out;
+  }
+
+
+  @keyframes fadeIn {
+      from {
+          opacity: 0;
+      }
+      to {
+          opacity: 1;
+      }
+  }
+  /* Card guessing game styles */
+  .card-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+  }
+
+  .Spingcard {
+      width: 160px;
+      height: 150px;
+      margin: 0 10px;
+      border: 2px solid #f9fafb;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #f9fafb;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .Spingcard:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .Spingcard:active {
+      transform: scale(0.95);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  }
+
+  @media screen and (max-width: 480px) {
+    /* Adjust parent container */
+    .slot-parent {
+      padding: 20px;
+      height: auto; /* Allow dynamic height for smaller screens */
+    }
+  
+    /* Adjust the slot machine container */
+    #slot-div {
+      width: 90%; /* Reduce width to fit smaller screens */
+      padding: 20px; /* Adjust padding for spacing */
+    }
+  
+    .slot-machine {
+      width: 100%; /* Make slot machine adapt to full width */
+      flex-wrap: wrap; /* Allow slots to wrap if needed */
+      padding: 5px; /* Reduce padding */
+    }
+  
+    .slot {
+      width: 80px; /* Shrink width for smaller screens */
+      height: 80px; /* Shrink height for smaller screens */
+      margin: 5px; /* Reduce margin */
+      font-size: 1.5rem; /* Adjust font size */
+    }
+  
+    /* Button adjustments */
+    button#spinButton {
+      font-size: 1rem; /* Slightly smaller font size */
+      padding: 8px 20px; /* Adjust padding */
+      width: 100%; /* Make button take full width */
+      margin-top: 10px; /* Add margin for spacing */
+    }
+  
+    /* Message adjustments */
+    .message {
+      font-size: 1.2rem; /* Smaller font for mobile */
+      margin-top: 15px;
+    }
+  
+    /* Card guessing game styles */
+    .card-container {
+      flex-wrap: wrap; /* Allow cards to wrap */
+      justify-content: center;
+      gap: 10px; /* Add spacing between cards */
+    }
+  
+    .Spingcard {
+      width: 120px; /* Shrink card size */
+      height: 100px; /* Maintain aspect ratio */
+      font-size: 1.5rem; /* Adjust font size */
+    }
+  }
+  
+
+
+
+
+
+
+
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #f8f9fa;
+    padding: 2px 0%; 
+    border-bottom: 0.5px solid #ddd;
+  }
+  
+  .navbar-brand {
+    font-family: 'Anton SC', sans-serif;  
+    font-size: 2rem;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .navbar-nav .nav-link {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #121111;
+    margin-right: 20px;
+    padding-right: 0%;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: #efeff0;
+    text-decoration: none;
+  }
+  
+      .hero-section {
+        font-family: 'Anton SC', sans-serif;
+        color: rgb(169, 202, 172);
+        text-align: center;
+        padding: 100px 20px; 
+      }
+      .hero-section button{
+        font-family: 'Graduate', sans-serif; /* Use Graduate for headings */
+      }
+     
+      .product-highlight {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 20px 0;
+      }
+      
+  
+    .background-video {
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     z-index: -1; 
+     pointer-events: none; 
+    }
+  
+  
+  .shop {
+    margin: 20px auto;
+    max-width: 1200px;
+    text-align: center; 
+  }
+
+  .button-product {
+    margin-top: 10px;
+    text-align: center; /* Center the button */
+  }
+  
+  .button-product button {
+    background: linear-gradient(45deg, #ff7a59, #ff3c96); /* Gradient background */
+    color: white; /* Text color */
+    font-size: 1rem; /* Button text size */
+    font-weight: bold; /* Bold text */
+    border: none; /* Remove default borders */
+    border-radius: 25px; /* Rounded corners */
+    padding: 10px 20px; /* Padding inside button */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: all 0.3s ease-in-out; /* Smooth transition effect */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+  }
+  
+  .button-product button:hover {
+    background: linear-gradient(45deg, #ff3c96, #ff7a59); /* Reverse gradient on hover */
+    transform: scale(1.1); /* Slightly increase size on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3); /* Stronger shadow on hover */
+  }
+  
+  .button-product a {
+    text-decoration: none; /* Remove underline */
+    color: inherit; /* Inherit text color from button */
+    display: block; /* Ensure link behaves like a block element */
+    width: 100%; /* Span full width of button */
+    height: 100%; /* Span full height of button */
+  }
+  
+  
+  .product-highlight {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px; 
+  }
+  
+  .col-md-4 {
+    flex: 1;
+    padding: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+    border-radius: 8px; 
+    background-color: #dd9b9b; 
+  }
+  
+  .col-md-4 h3 {
+    font-size: 1.5em;
+    margin-top: 10px;
+    color: #333;
+  }
+  
+  .col-md-4 p {
+    color: #666;
+    font-size: 1em;
+    margin-top: 5px;
+  }
+  
+  img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover; 
+    border-radius: 8px; 
+    margin-bottom: 10px;
+  }
+  
+  .badminton-img {
+    border: 2px solid #00aaff; 
+  }
+  
+  .volleyball-img {
+    border: 2px solid #ffaa00; 
+  }
+  
+  .basketball-img {
+    border: 2px solid #ff4400; 
+  }
+  
+  .team-section {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .team-section h1 {
+        font-size: 4rem;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        margin-bottom: 20px;
+        color: #f5f4f4;
+      }
+      .team-cards {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .card {
+        width: 250px;
+        height: 340px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+      }
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 15px;
+      }
+      .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 7px 12px rgba(0, 0, 0, 0.5);
+      }
+      .name-role {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        text-align: center;
+        padding: 10px 0; 
+      }
+  
+      .name-role h3 {
+        font-size: 1rem; 
+        font-weight: bold; 
+        margin: 5px 0; 
+      }
+  
+      .name-role p {
+        font-size: 0.85rem; 
+        margin: 0; 
+      }
+  
+      .card .info {
+        position: absolute;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        background-color: #151519;
+        color: #fff;
+        text-align: center;
+        padding: 15px;
+        box-sizing: border-box;
+        transition: bottom 0.5s ease;
+      }
+      .card:hover .info {
+        bottom: 0;
+      }
+      .info p {
+        margin: 10px 0 0;
+        font-size: 0.85rem;
+        line-height: 1.4;
+       
+          
+        text-align: justify;
+      }
+  
+
+
+
+
+
+        /* Base Styles */
+        .parent-container {
+          display: flex;
+          justify-content: center; /* Center horizontally */
+          align-items: center;    /* Center vertically */
+          height: 600px;          /* Full viewport height */
+          flex-direction: column;
+         
+        }
+        
+        .todo-container {
+          font-family: Arial, sans-serif;
+          background-color: #dd9b9b; 
+          display: flex;
+        
+          flex-direction: column;
+          width: 600px;
+          border-radius: 15px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          padding: 30px;
+          text-align: center;
+        }
+        
+     
+  
+        .todo-container h1 {
+          font-size: 2rem;
+          color: #333;
+          margin-bottom: 20px;
+        }
+  
+        .input-container {
+          margin-bottom: 20px;
+          display: flex;
+          flex-direction: row;
+          gap: 5px;
+        }
+  
+        input[type="text"] {
+          padding: 10px;
+          width: calc(100% - 90px);
+          border-radius: 8px;
+          border: 1px solid #ddd;
+          font-size: 1rem;
+          outline: none;
+        }
+  
+        .todo-container button {
+          padding: 10px 20px;
+          border-radius: 8px;
+          background-color: #5f9ea0;
+          color: #fff;
+          border: none;
+          cursor: pointer;
+          font-size: 1rem;
+          transition: background-color 0.3s ease;
+        }
+  
+        #add-todo:hover {
+          background-color: #205352;
+          
+        }
+  
+        .todo-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+  
+        .todo-list li {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: #fafafa;
+          margin: 10px 0;
+          padding: 10px;
+          border-radius: 8px;
+          border: 1px solid #ddd;
+          transition: background-color 0.3s ease;
+          color: #151519;
+        }
+  
+        .todo-list li.completed .task-text {
+          text-decoration: line-through;
+        }
+  
+        .delete-task {
+          background-color: #f8d7da;
+          color: #721c24;
+          border: none;
+          padding: 5px 10px;
+          border-radius: 8px;
+          cursor: pointer;
+        }
+  
+        .delete-task:hover {
+          background-color: #f5c6cb;
+        }
+  
+        .delete-all {
+          margin-top: 20px;
+          padding: 10px 20px;
+          background-color: #f8d7da;
+          color: #721c24;
+          border-radius: 8px;
+          border: none;
+          cursor: pointer;
+          font-size: 1rem;
+          width: 100%;
+        }
+  
+        .delete-all:hover {
+          background-color: #f5c6cb;
+        }
+
+        /* Default styles already set */
+
+/* Add a media query for screens smaller than 768px (tablet and mobile) */
+@media screen and (max-width: 768px) {
+  .todo-container {
+    width: 90%; /* Adjust width to fit smaller screens */
+    padding: 20px; /* Reduce padding for a compact design */
+    font-size: 0.9rem; /* Adjust font size for readability */
+  }
+
+  .todo-container h1 {
+    font-size: 1.5rem; /* Reduce the header size */
+    margin-bottom: 15px;
+  }
+
+  .input-container {
+    flex-direction: column; /* Stack input and button */
+    gap: 10px;
+  }
+
+  input[type="text"] {
+    width: 100%; /* Allow full width for the input field */
+  }
+
+  .todo-container button {
+    width: 100%; /* Make the button span the container */
+  }
+
+  .todo-list li {
+    flex-direction: column; /* Stack list items for better readability */
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .delete-task {
+    align-self: flex-end; /* Position the delete button appropriately */
+  }
+}
+
+/* Add another query for screens smaller than 480px (mobile phones) */
+@media screen and (max-width: 480px) {
+  .todo-container {
+    padding: 15px; /* Further reduce padding */
+    font-size: 0.8rem; /* Slightly smaller font size */
+  }
+
+  .todo-container h1 {
+    font-size: 1.2rem; /* Further reduce the header size */
+  }
+
+  .delete-all {
+    padding: 10px; /* Adjust padding for delete all button */
+    font-size: 0.9rem; /* Adjust font size */
+  }
+}
+
+
+
+
+
+        .parent-container {
+          font-family: 'Arial', sans-serif;
+         
+          color: #f7f7f7;
+          text-align: center;
+          padding: 20px;
+          margin: 0;
+        }
+
+
+
+
+        #titleQ {
+          font-size: 2rem;
+          margin-bottom: 20px;
+        }
+        .quiz-container {
+          background: #ffffff20;
+          background-color: #dd9b9b; 
+          padding: 20px;
+          border-radius: 15px;
+          max-width: 600px;
+          margin: auto;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+
+        }
+        .question {
+          font-size: 1.2rem;
+          margin-bottom: 20px;
+        }
+        .options {
+          list-style: none;
+          padding: 0;
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .options li {
+          display: flex;
+          justify-content: center;
+        }
+        .options button {
+          background: #f8f9fa;
+          color: #007f5f;
+          border: none;
+          padding: 15px;
+          font-size: 1rem;
+          width: 100%;
+          max-width: 300px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        .options button:hover {
+          background: #2b9348;
+          color: #fff;
+          transform: translateY(-2px);
+        }
+        #nextBtn {
+          background: #007f5f;
+          color: #fff;
+          border: none;
+          padding: 10px 20px;
+          font-size: 1rem;
+          border-radius: 5px;
+          cursor: pointer;
+          margin-top: 20px;
+          transition: all 0.3s ease;
+          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        #nextBtn:hover {
+          background: #2b9348;
+          transform: translateY(-2px);
+        }
+        .feedback {
+          font-size: 1.2rem;
+          margin-top: 10px;
+        }
+        #scoreHistory {
+          margin-top: 30px;
+          text-align: left;
+          background: #ffffff20;
+          background-color: #dd9b9b; 
+          padding: 15px;
+          border-radius: 10px;
+          max-width: 600px;
+          margin: 30px auto;
+          box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        #scoreHistory h2 {
+          font-size: 1.5rem;
+          margin-bottom: 10px;
+        }
+        #scoreList {
+          list-style: none;
+          padding: 0;
+        }
+        #scoreList li {
+          padding: 5px;
+          background: #ffffff10;
+          margin: 5px 0;
+          border-radius: 5px;
+          font-size: 1rem;
+        }
+        #clearHistoryBtn {
+          display: block;
+          background: #d62828;
+          color: #fff;
+          border: none;
+          padding: 10px 15px;
+          font-size: 1rem;
+          margin-top: 15px;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-align: center;
+        }
+        #clearHistoryBtn:hover {
+          background: #a31616;
+        }
+    
+        /* Responsive Styles */
+        @media (max-width: 400px) {
+          body {
+            padding: 10px;
+          }
+          h1 {
+            font-size: 1.8rem;
+          }
+          .quiz-container {
+            padding: 15px;
+          }
+          .question {
+            font-size: 1rem;
+          }
+          .options button {
+            font-size: 0.9rem;
+            padding: 10px;
+          }
+          #nextBtn {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+          }
+          #scoreHistory h2 {
+            font-size: 1.2rem;
+          }
+          #scoreList li {
+            font-size: 0.9rem;
+          }
+          #clearHistoryBtn {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+          }
+        }
